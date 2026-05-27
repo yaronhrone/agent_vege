@@ -1,0 +1,28 @@
+{
+  "sites": [
+    {
+      "name": "מועצת הצמחים",
+      "id": "moonsite",
+      "url": "https://plants.moonsite.co.il/",
+      "scraper": "moonsite",
+      "enabled": true,
+      "description": "מחירי סיטונאות יומיים ממועצת הצמחים"
+    },
+    {
+      "name": "רשות ירקות ופירות (מוא\"ג)",
+      "id": "moag",
+      "url": "https://prices.moag.gov.il/",
+      "scraper": "moag",
+      "enabled": true,
+      "description": "מחירי ירקות ופירות מהרשות החקלאית"
+    },
+    {
+      "name": "נוי השדה",
+      "id": "noyhasade",
+      "url": "https://noyhasade.co.il/product-category/%D7%99%D7%A8%D7%A7%D7%95%D7%AA/",
+      "scraper": "noyhasade",
+      "enabled": true,
+      "description": "מחירי ירקות מחנות נוי השדה"
+    }
+  ]
+}

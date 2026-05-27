@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; direction: rtl; background: #f5f5f5; margin: 0; padding: 20px; }
+    .container { max-width: 900px; margin: auto; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .header { background: #2e7d32; color: white; padding: 20px 24px; }
+    .header h1 { margin: 0; font-size: 22px; }
+    .header p { margin: 4px 0 0; font-size: 13px; opacity: 0.85; }
+    .body { padding: 20px 24px; }
+    .summary { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .stat-card { background: #e8f5e9; border-radius: 6px; padding: 12px 16px; flex: 1; min-width: 140px; }
+    .stat-card .num { font-size: 24px; font-weight: bold; color: #2e7d32; }
+    .stat-card .lbl { font-size: 12px; color: #555; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: #388e3c; color: white; padding: 10px 12px; text-align: right; white-space: nowrap; }
+    td { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; }
+    tr:nth-child(even) td { background: #f9fbe7; }
+    .cheapest { background: #c8e6c9 !important; font-weight: bold; color: #1b5e20; }
+    .no-data { color: #bbb; text-align: center; }
+    .footer { padding: 16px 24px; background: #f5f5f5; font-size: 11px; color: #888; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🥦 השוואת מחירי ירקות ופירות</h1>
+    <p>{{ date_display }} | עודכן אוטומטית כל בוקר בשעה 08:00</p>
+  </div>
+  <div class="body">
+    <div class="summary">
+      <div class="stat-card">
+        <div class="num">{{ total_products }}</div>
+        <div class="lbl">מוצרים נסרקו</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">{{ total_sources }}</div>
+        <div class="lbl">מקורות מידע</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">{{ cheapest_count }}</div>
+        <div class="lbl">מחירים זולים ביותר 🟢</div>
+      </div>
+    </div>
+
+    {% if rows %}
+    <table>
+      <thead>
+        <tr>
+          <th>מוצר</th>
+          {% for src in sources %}<th>{{ src }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.product }}</td>
+          {% for src in sources %}
+            {% set price = row.prices.get(src) %}
+            {% if price %}
+              <td class="{{ 'cheapest' if row.cheapest == src else '' }}">
+                {{ "%.2f"|format(price) }} ₪
+                {% if row.cheapest == src %} ✓{% endif %}
+              </td>
+            {% else %}
+              <td class="no-data">—</td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:#888; text-align:center;">לא נמצאו מחירים להיום.</p>
+    {% endif %}
+  </div>
+  <div class="footer">
+    נשלח אוטומטית מסוכן ירקות ופירות · {{ date_display }}
+  </div>
+</div>
+</body>
+</html>
